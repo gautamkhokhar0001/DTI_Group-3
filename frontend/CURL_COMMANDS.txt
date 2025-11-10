@@ -1,0 +1,96 @@
+================================================================================
+MoViNet Violence Detection API - Quick cURL Commands
+================================================================================
+
+Base URL: http://localhost:8000
+
+================================================================================
+1. ROOT ENDPOINT (GET)
+================================================================================
+
+curl -X GET "http://localhost:8000/" -H "accept: application/json"
+
+================================================================================
+2. HEALTH CHECK (GET)
+================================================================================
+
+curl -X GET "http://localhost:8000/health" -H "accept: application/json"
+
+================================================================================
+3. SINGLE VIDEO PREDICTION (POST)
+================================================================================
+
+Linux/Mac:
+curl -X POST "http://localhost:8000/predict" \
+  -H "accept: application/json" \
+  -H "Content-Type: multipart/form-data" \
+  -F "file=@/path/to/video.mp4"
+
+Windows PowerShell:
+curl.exe -X POST "http://localhost:8000/predict" `
+  -H "accept: application/json" `
+  -H "Content-Type: multipart/form-data" `
+  -F "file=@C:\path\to\video.mp4"
+
+Windows CMD:
+curl -X POST "http://localhost:8000/predict" ^
+  -H "accept: application/json" ^
+  -H "Content-Type: multipart/form-data" ^
+  -F "file=@C:\path\to\video.mp4"
+
+================================================================================
+4. BATCH VIDEO PREDICTION (POST) - Up to 10 files
+================================================================================
+
+Linux/Mac (2 files):
+curl -X POST "http://localhost:8000/predict/batch" \
+  -H "accept: application/json" \
+  -H "Content-Type: multipart/form-data" \
+  -F "files=@video1.mp4" \
+  -F "files=@video2.mp4"
+
+Windows PowerShell (2 files):
+curl.exe -X POST "http://localhost:8000/predict/batch" `
+  -H "accept: application/json" `
+  -H "Content-Type: multipart/form-data" `
+  -F "files=@video1.mp4" `
+  -F "files=@video2.mp4"
+
+Windows CMD (2 files):
+curl -X POST "http://localhost:8000/predict/batch" ^
+  -H "accept: application/json" ^
+  -H "Content-Type: multipart/form-data" ^
+  -F "files=@video1.mp4" ^
+  -F "files=@video2.mp4"
+
+================================================================================
+QUICK TEST COMMANDS
+================================================================================
+
+# Test health
+curl http://localhost:8000/health
+
+# Test root
+curl http://localhost:8000/
+
+# Test single video (Linux/Mac)
+curl -X POST "http://localhost:8000/predict" -F "file=@test_video.mp4"
+
+# Test single video (Windows)
+curl -X POST "http://localhost:8000/predict" -F "file=@test_video.mp4"
+
+# Test batch (Linux/Mac)
+curl -X POST "http://localhost:8000/predict/batch" \
+  -F "files=@video1.mp4" -F "files=@video2.mp4"
+
+================================================================================
+ENDPOINT SUMMARY
+================================================================================
+
+GET  /              - Root endpoint
+GET  /health        - Health check
+POST /predict       - Single video prediction
+POST /predict/batch  - Batch prediction (max 10 files)
+
+================================================================================
+

@@ -1,0 +1,56 @@
+# Core API dependencies
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+python-multipart==0.0.6
+requests==2.31.0
+
+# ML and TensorFlow dependencies
+# Note: numpy must be installed first and kept at 1.x for TensorFlow 2.15.0 compatibility
+numpy==1.26.4
+tensorflow==2.15.0
+keras==2.15.0
+protobuf==4.25.8
+ml-dtypes==0.2.0
+tensorboard==2.15.2
+
+# tf-models-official (for MoViNet)
+# Note: Install with --no-deps on Windows to avoid tensorflow-text dependency
+tf-models-official==2.15.0
+
+# Video processing
+Pillow==10.0.1
+opencv-python==4.8.1.78
+imageio==2.31.6
+imageio-ffmpeg==0.4.9
+mediapy==1.1.9
+moviepy==1.0.3
+
+# Utilities
+tqdm==4.66.1
+seaborn==0.13.0
+matplotlib==3.8.2
+remotezip==0.12.3
+
+# tf-models-official dependencies (install these after tf-models-official)
+gin-config
+google-api-python-client
+immutabledict
+pandas
+psutil
+py-cpuinfo
+scipy==1.11.4
+six
+Cython
+opencv-python-headless
+pycocotools
+sacrebleu
+sentencepiece
+seqeval
+tf-slim
+
+# tensorflow_datasets is required by tf-models-official import chain
+# We install it but then force numpy back to 1.x for TensorFlow 2.15.0 compatibility
+tensorflow_datasets==4.9.9
+
+# Note: tensorflow-text is NOT included as it's not available on Windows and not needed for MoViNet inference
+# After installing tensorflow_datasets, numpy must be forced back to 1.26.4 for TensorFlow 2.15.0 compatibility
